@@ -4,24 +4,13 @@ function maze() {
         pos = 0,
         target = n * n - 1,
         history = [];
-    let path = [0],
-        p = 0;
-    while (p !== target) {
-        let opts = [];
-        if (p % n < n - 1) opts.push(p + 1);
-        if (p + n < n * n) opts.push(p + n);
-        p = opts[rand(opts.length)];
-        path.push(p)
+    // Row-major order, right then down. A 1 points right/down, a 0 left/up.
+    const bits = bank.maze[L][Q - 1];
+    const connect = (a, b) => edges.push(bits[edges.length] === '1' ? [a, b] : [b, a]);
+    for (let a = 0; a < n * n; a++) {
+        if (a % n < n - 1) connect(a, a + 1);
+        if (a + n < n * n) connect(a, a + n);
     }
-    let key = (a, b) => [Math.min(a, b), Math.max(a, b)].join(',');
-    let fixed = new Map(path.slice(1).map((b, i) => [key(path[i], b), [path[i], b]]));
-    for (let a = 0; a < n * n; a++)
-        for (let b of [a % n < n - 1 ? a + 1 : -1, a + n < n * n ? a + n : -1])
-            if (b >= 0) {
-                let e = fixed.get(key(a, b));
-                if (e) edges.push(e);
-                else if (rand(5) !== 0) edges.push(rand(2) ? [a, b] : [b, a])
-            }
     let xy = i => [35 + i % n * 65, 35 + Math.floor(i / n) * 65];
 
     function draw() {
@@ -32,7 +21,7 @@ function maze() {
         }
         for (let i = 0; i < n * n; i++) {
             let [x, y] = xy(i);
-            s += `<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="7" fill="${history.includes(i)?'#b8e6ff':'#9cdec6'}"/>`;
+            s += `<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="7" fill="${history.includes(i)?'#b8e6ff':'#9cdec6'}" stroke="${history.includes(i)?'#3183b6':'none'}" stroke-width="1.8"/>`;
             if (i === pos || i === target) s += `<text x="${x}" y="${y+9}" font-size="24" text-anchor="middle">${i===pos?'🚓':'🥷'}</text>`
         }
         // Place one non-overlapping hit area above each square, including the goal icon.
@@ -46,8 +35,18 @@ function maze() {
             if (!cell || done) return;
             const to = Number(cell.dataset.cell);
             if (to === pos) return;
+            const index = history.indexOf(to);
+            if (index !== -1) return rewind(index);
             move(to % n - pos % n, Math.floor(to / n) - Math.floor(pos / n));
         };
+    }
+
+    function rewind(index) {
+        if (done || index < 0 || index >= history.length) return;
+        pos = history[index];
+        history.length = index;
+        msg.textContent = '';
+        draw();
     }
 
     function move(dx, dy) {
@@ -59,32 +58,22 @@ function maze() {
             msg.textContent = 'そちらには いけないよ';
             return
         }
+        const previous = history.indexOf(b);
+        if (previous !== -1) return rewind(previous);
         history.push(pos);
         pos = b;
         draw();
         msg.textContent = '';
         if (pos === target) finish(true);
-        else if (!edges.some(e => e[0] === pos)) msg.textContent = 'いきどまり！ もどってみよう'
-    } [
+        else if (!edges.some(([a,b]) => a === pos && !history.includes(b))) msg.textContent = 'いきどまり！ あおい マスを タップして もどろう'
+    }
+    [
         ['↑', 0, -1],
         ['←', -1, 0],
         ['↓', 0, 1],
         ['→', 1, 0]
     ].forEach(([t, x, y]) => btn(t, () => move(x, y)));
-    btn('１つもどる', () => {
-        if (!done && history.length) {
-            pos = history.pop();
-            draw();
-            msg.textContent = ''
-        }
-    });
-    btn('リセット', () => {
-        if (!done) {
-            pos = 0;
-            history = [];
-            draw();
-            msg.textContent = ''
-        }
-    });
-    draw()
+    btn('１つもどる', () => rewind(history.length - 1));
+    btn('リセット', () => rewind(0));
+    draw();
 }

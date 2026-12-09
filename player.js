@@ -18,7 +18,8 @@ async function json(path){
 async function boot(){
  const {id,group}=entry;
  if(group){
-  await script(id+'.js');
+  if(id==='maze')bank.maze=await Promise.all([1,2,3,4].map(l=>json('maze/'+l+'.json')));
+  await script(id+'.js'+(id==='maze'?'?v=2.1.0':''));
   window.runGame=window[({cubes:'cubesGame',join:'joinGame',pass:'passGame'})[id]||id];
   await script('set'+group+'.js');
  }else{

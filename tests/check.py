@@ -22,13 +22,23 @@ hooks={
  'ice':'[...puzzle.solution].forEach(d=>click("[data-ice-dir="+d+"]"))'
 }
 def instrument(route):
- path=Path('games')/route.request.url.split('/')[-1]
+ path=Path('games')/route.request.url.split('?')[0].split('/')[-1]
  s=path.read_text()
  if path.stem in hooks:
   s=s.replace('window.statuses=',"""window.solve=()=>{const click=s=>document.querySelector(s).dispatchEvent(new MouseEvent('click',{bubbles:true}));"""+hooks[path.stem]+"};window.statuses=")
  if path.stem=='square':s=s.replace('answer = sol;',"""answer = sol;window.solve=()=>p.forEach((q,i)=>{if(sol.split(';').includes(key(q)))document.querySelector('[data-i="'+i+'"]').onclick()});""")
  if path.stem=='set1':s=s.replace("let a=shuffle(items);","let a=shuffle(items);window.solve=()=>$('choices').children[a.indexOf(truth)].click();")
- if path.stem=='maze':s=s.replace('function draw()', 'window.solve=()=>path.slice(1).forEach(b=>art.querySelector(`[data-cell="${b}"]`).dispatchEvent(new MouseEvent("click",{bubbles:true})));function draw()')
+ if path.stem=='maze':
+  s=s.replace('function draw()', '''window.solve=()=>{
+   const queue=[[0]],seen=new Set([0]);
+   for(const route of queue){
+    if(route.at(-1)===target){
+     for(const b of route.slice(1))art.querySelector(`[data-cell="${b}"]`).dispatchEvent(new MouseEvent("click",{bubbles:true}));
+     return;
+    }
+    for(const [a,b] of edges)if(a===route.at(-1)&&!seen.has(b)){seen.add(b);queue.push([...route,b])}
+   }
+  };function draw()''')
  if path.stem=='pass':s=s.replace('function answer(v)', 'window.solve=()=>controls.children[+!ok].click();function answer(v)')
  if path.stem=='cubes':s=s.replace('let v = 0;', 'let v = 0;window.solve=()=>{for(let i=0;i<a.length;i++)controls.children[2].click();controls.children[3].click()};')
  if path.stem=='join':s=s.replace("el.className = 'choice';","if(ok)window.solve=()=>el.click();el.className = 'choice';")
@@ -39,7 +49,7 @@ with sync_playwright() as pw:
  p=b.new_page(viewport={'width':1133,'height':650},has_touch=True,reduced_motion='reduce')
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
- p.route('**/games/*.js',instrument)
+ p.route('**/games/*.js*',instrument)
  p.goto(url)
  count=0
  for i in range(17):

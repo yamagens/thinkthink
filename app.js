@@ -14,7 +14,7 @@ function selectGame(id){
  document.querySelectorAll('#list button').forEach((b,i)=>b.setAttribute('aria-current',catalog[i]===active));
  history.replaceState(null,'','#'+active.id);
  frame=document.createElement('iframe');frame.title=active.title;
- frame.src='games/'+(active.group?'set'+active.group:'boards')+'.html';
+ frame.src='games/'+(active.group?'set'+active.group:'boards')+'.html'+(active.id==='maze'?'?v=2.1.0':'');
  notify('よみこみ中…',true);
  document.querySelector('main').replaceChildren(frame);
 }
@@ -80,7 +80,7 @@ el('help').onclick=()=>{
  el('guide').querySelector('p').textContent={
  square:'ましかくの かどになる てんを 4つ えらぼう。',extend:'せんを まっすぐ のばしたら どんな かたちになるかな？',
  overlay:'2まいを かさねた ときの もようを えらぼう。',cubes:'ちがう むきから みた おなじ つみきだよ。ぜんぶで いくつかな？',
- maze:'やじるしの さきに ある となりの マスを タップしよう。したの やじるしボタンでも すすめるよ。どろぼうを つかまえよう！',join:'ふたつの かたちを あわせた ものを えらぼう。',
+ maze:'やじるしの さきに ある となりの マスを タップしよう。したの ボタンでも すすめるよ。とおった あおい マスを タップすると、そこまで もどれるよ。どろぼうを つかまえよう！',join:'ふたつの かたちを あわせた ものを えらぼう。',
  reversi:'オレンジで はさんで、ぜんぶ オレンジに しよう。',pass:'つみきが そのまま かべの あなを とおれるか かんがえよう。'
  }[active.id];modal('guide');
 };
@@ -89,6 +89,10 @@ el('stats').onclick=()=>{
  el('summary').textContent=active.title+' ／ '+el('level').value+'　'+el('score').textContent;
  const total=frame.contentDocument.getElementById('score')?.textContent;
  el('legacy').textContent=active.group===1?'旧版を含む追加3ゲームの合計　'+total:active.group===2?'旧版を含むこの難易度の合計　'+total:'';
+ if(active.id==='maze'){
+  const old=Object.values(progress['maze/'+difficulty]||{});
+  if(old.length)el('legacy').textContent+=' ／ 旧問題の回答済み '+old.length+'問（新問題の成績とは別に保存）';
+ }
  const body=document.querySelector('tbody');body.replaceChildren();
  const sec=x=>(x/1000).toFixed(1)+'秒';
  for(const [n,[s,count,last,total]] of Object.entries(rows())){
