@@ -1,6 +1,6 @@
 # こもれび郵便局
 
-[遊ぶ](https://yamagens.github.io/thinkthink/) · v2.0.0 · 2026年12月9日
+[遊ぶ](https://yamagens.github.io/thinkthink/) · v2.0.1 · 2026年12月9日
 
 全17種類。各ゲームは4段階、それぞれ200問で計13,600問です。画面左上の「☰ ゲーム」から切り替えます。iPad miniは横向きを推奨します。
 

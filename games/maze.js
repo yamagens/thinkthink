@@ -21,7 +21,8 @@ function maze() {
                 let e = fixed.get(key(a, b));
                 if (e) edges.push(e);
                 else if (rand(5) !== 0) edges.push(rand(2) ? [a, b] : [b, a])
-            } let xy = i => [35 + i % n * 65, 35 + Math.floor(i / n) * 65];
+            }
+    let xy = i => [35 + i % n * 65, 35 + Math.floor(i / n) * 65];
 
     function draw() {
         let s = '<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#267ac0"/></marker></defs>';
@@ -34,7 +35,19 @@ function maze() {
             s += `<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="7" fill="${history.includes(i)?'#b8e6ff':'#9cdec6'}"/>`;
             if (i === pos || i === target) s += `<text x="${x}" y="${y+9}" font-size="24" text-anchor="middle">${i===pos?'🚓':'🥷'}</text>`
         }
-        art.innerHTML = svg(n * 65 + 5, n * 65 + 5, s)
+        // Place one non-overlapping hit area above each square, including the goal icon.
+        for (let i = 0; i < n * n; i++) {
+            const [x, y] = xy(i);
+            s += `<rect data-cell="${i}" x="${x-31}" y="${y-31}" width="62" height="62" fill="transparent" style="cursor:pointer;touch-action:manipulation"/>`;
+        }
+        art.innerHTML = svg(n * 65 + 5, n * 65 + 5, s);
+        art.firstElementChild.onclick = event => {
+            const cell = event.target.closest('[data-cell]');
+            if (!cell || done) return;
+            const to = Number(cell.dataset.cell);
+            if (to === pos) return;
+            move(to % n - pos % n, Math.floor(to / n) - Math.floor(pos / n));
+        };
     }
 
     function move(dx, dy) {
