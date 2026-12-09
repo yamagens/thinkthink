@@ -1,0 +1,112 @@
+{
+  "delivery": [
+    "data/delivery/1-1.json",
+    "data/delivery/2-1.json",
+    "data/delivery/3-1.json",
+    "data/delivery/4-1.json"
+  ],
+  "shapeBase": [
+    "data/shapeBase/1-1.json",
+    "data/shapeBase/2-1.json",
+    "data/shapeBase/3-1.json"
+  ],
+  "shapeVariants": [
+    "data/shapeVariants/0-1.json",
+    "data/shapeVariants/0-2.json"
+  ],
+  "expert": [
+    "data/expert/4-1.json"
+  ],
+  "expertVariants": [
+    "data/expertVariants/4-1.json",
+    "data/expertVariants/4-2.json"
+  ],
+  "cuts": [
+    "data/cuts/1-1.json",
+    "data/cuts/2-1.json",
+    "data/cuts/3-1.json"
+  ],
+  "models": [
+    "data/models/0-1.json"
+  ],
+  "sections": [
+    "data/sections/1-1.json",
+    "data/sections/1-2.json",
+    "data/sections/1-3.json",
+    "data/sections/2-1.json",
+    "data/sections/2-2.json",
+    "data/sections/2-3.json",
+    "data/sections/3-1.json",
+    "data/sections/3-2.json",
+    "data/sections/3-3.json",
+    "data/sections/4-1.json",
+    "data/sections/4-2.json",
+    "data/sections/4-3.json"
+  ],
+  "wires": [
+    "data/wires/1-1.json",
+    "data/wires/2-1.json",
+    "data/wires/3-1.json",
+    "data/wires/4-1.json"
+  ],
+  "bulbs": [
+    "data/bulbs/1-1.json",
+    "data/bulbs/2-1.json",
+    "data/bulbs/3-1.json",
+    "data/bulbs/4-1.json"
+  ],
+  "ice": [
+    "data/ice/1-1.json",
+    "data/ice/2-1.json",
+    "data/ice/3-1.json",
+    "data/ice/4-1.json"
+  ],
+  "views": [
+    "data/views/1-1.json",
+    "data/views/2-1.json",
+    "data/views/3-1.json",
+    "data/views/4-1.json"
+  ],
+  "shapes": [
+    "data/shapes/1-1.json",
+    "data/shapes/1-2.json",
+    "data/shapes/2-1.json",
+    "data/shapes/2-2.json",
+    "data/shapes/3-1.json",
+    "data/shapes/3-2.json",
+    "data/shapes/3-3.json",
+    "data/shapes/4-1.json",
+    "data/shapes/4-2.json",
+    "data/shapes/4-3.json"
+  ],
+  "pictures": [
+    "data/pictures/1-1.json",
+    "data/pictures/2-1.json",
+    "data/pictures/3-1.json"
+  ],
+  "patterns": [
+    "data/patterns/1-1.json",
+    "data/patterns/2-1.json",
+    "data/patterns/3-1.json"
+  ],
+  "subjects": [
+    "data/subjects/0-1.json"
+  ],
+  "motifs": [
+    "data/motifs/0-1.json",
+    "data/motifs/0-2.json",
+    "data/motifs/0-3.json"
+  ],
+  "pictureRecipes": [
+    "data/pictureRecipes/1-1.json",
+    "data/pictureRecipes/2-1.json",
+    "data/pictureRecipes/3-1.json",
+    "data/pictureRecipes/4-1.json"
+  ],
+  "patternRecipes": [
+    "data/patternRecipes/1-1.json",
+    "data/patternRecipes/2-1.json",
+    "data/patternRecipes/3-1.json",
+    "data/patternRecipes/4-1.json"
+  ]
+}
