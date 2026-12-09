@@ -1,0 +1,7 @@
+header,#level,#num,aside button:first-of-type,footer button:last-of-type{display:none}
+main{box-sizing:border-box;height:calc(100dvh - 66px);width:min(96vw,1000px)}
+main:has(article){height:100dvh;width:100%;grid-template-columns:minmax(0,1fr) 180px;padding:0 12px 6px}
+aside,article,main{color:#18374c}
+aside{font-size:16px}aside button{min-height:46px}#choices button{max-height:24dvh}
+#title{display:none}#controls{max-width:100%}#art svg{min-width:0}
+@media(max-width:650px){main:has(article){grid-template-columns:1fr}aside{font-size:14px}}
