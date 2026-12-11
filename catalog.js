@@ -100,5 +100,23 @@ const catalog = [
     "title": "とおるかな？",
     "group": 2,
     "key": "4"
+  },
+  {
+    "id": "assemble",
+    "title": "どの かけら？",
+    "group": 2,
+    "key": "5"
+  },
+  {
+    "id": "tilecount",
+    "title": "さんかく なんまい？",
+    "group": 2,
+    "key": "6"
+  },
+  {
+    "id": "roadtrace",
+    "title": "きごうの こうさてん",
+    "group": 2,
+    "key": "7"
   }
 ];

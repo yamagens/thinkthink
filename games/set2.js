@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id),
     art = $('art'),
     controls = $('controls'),
     msg = $('msg');
-const names = ['つみきはいくつ？', 'どろぼうをつかまえよう', 'くっつけると？', 'オレンジリバーシ', 'とおるかな？'];
+const names = ['つみきはいくつ？', 'どろぼうをつかまえよう', 'くっつけると？', 'オレンジリバーシ', 'とおるかな？', 'どの かけら？', 'さんかく なんまい？', 'きごうの こうさてん'];
 names.forEach((x, i) => game.add(new Option(x, i)));
 let R, L, Q, done = false,
     stats = {};

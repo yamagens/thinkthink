@@ -5,3 +5,17 @@ aside,article,main{color:#18374c}
 aside{font-size:16px}aside button{min-height:46px}#choices button{max-height:24dvh}
 #title{display:none}#controls{max-width:100%}#art svg{min-width:0}
 @media(max-width:650px){main:has(article){grid-template-columns:1fr}aside{font-size:14px}}
+
+.shape-option{cursor:pointer;touch-action:manipulation}
+.shape-option rect{fill:#f8fbfc;stroke:#abcbd8;stroke-width:2}
+.shape-option[aria-pressed=true] rect,#controls button[aria-pressed=true]{fill:#d7eef6;background:#d7eef6;stroke:#126385;border-color:#126385;stroke-width:3}
+.prompt,.choice-mark,.flow-arrow{text-anchor:middle;fill:#22465a;font:700 22px system-ui}
+.choice-no{fill:#49697b;font:700 16px system-ui}.choice-mark{font-size:18px;fill:#176783}
+#controls button:disabled{opacity:.55;cursor:default}
+body:has(.prompt) #art>svg{width:100%;height:100%}
+.road-art{height:100%;padding:4px 12px}
+.road-board{height:100%;width:min(68%,620px);touch-action:none;user-select:none;-webkit-user-select:none}
+.rule-card{flex:0 0 auto;text-align:left;background:#f3f9fb;border:1px solid #bfd7e0;border-radius:16px;padding:16px;color:#254b5d}
+.rule-card div{display:flex;align-items:center;gap:10px;margin-top:9px}.rule-card b{background:#fff;border:1px solid #bfd7e0;border-radius:8px;width:34px;text-align:center}
+.rule-card small{display:block;font-size:15px;line-height:1.5;margin-top:16px;color:#496675}
+@media(max-width:650px){.rule-card{padding:6px;font-size:12px}.rule-card small{font-size:11px}.road-art{gap:0;padding:0}}

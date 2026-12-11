@@ -17,7 +17,7 @@ function overlay() {
         b = chosen.filter((_, i) => i % 2 === 1);
 
     function pic(q) {
-        return svg('<rect x="40" y="40" width="320" height="320" fill="#f4fbff" stroke="#173454" stroke-width="4"/>' + q.map(([i, j]) => line(pts[i], pts[j], '#1769df', 7)).join(''))
+        return svg('<rect x="18" y="18" width="364" height="364" fill="#f4fbff" stroke="#173454" stroke-width="4"/>' + q.map(([i, j]) => line(pts[i], pts[j], '#1769df', 7)).join(''))
     }
     $('board').innerHTML = pic(a) + pic(b);
     drawAnswer = () => $('board').innerHTML = pic(chosen);

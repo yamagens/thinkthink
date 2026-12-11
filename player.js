@@ -19,9 +19,13 @@ async function boot(){
  const {id,group}=entry;
  if(group){
   if(id==='maze')bank.maze=await Promise.all([1,2,3,4].map(l=>json('maze/'+l+'.json')));
-  await script(id+'.js'+(id==='maze'?'?v=2.1.0':''));
+  if(['assemble','tilecount','roadtrace'].includes(id)){
+   bank[id]=await Promise.all([1,2,3,4].map(level=>json(id+'/'+level+'.json')));
+   if(id!=='roadtrace')await script('silhouettes.js');
+  }
+  await script(id+'.js'+(id==='overlay'?'?v=2.2.0':''));
   window.runGame=window[({cubes:'cubesGame',join:'joinGame',pass:'passGame'})[id]||id];
-  await script('set'+group+'.js');
+  await script('set'+group+'.js?v=2.2.0');
  }else{
   const type=id==='patterns'?'pictures':id;
   const [prefix,api,files]={

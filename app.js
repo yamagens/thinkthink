@@ -14,7 +14,7 @@ function selectGame(id){
  document.querySelectorAll('#list button').forEach((b,i)=>b.setAttribute('aria-current',catalog[i]===active));
  history.replaceState(null,'','#'+active.id);
  frame=document.createElement('iframe');frame.title=active.title;
- frame.src='games/'+(active.group?'set'+active.group:'boards')+'.html'+(active.id==='maze'?'?v=2.1.0':'');
+ frame.src='games/'+(active.group?'set'+active.group:'boards')+'.html'+(active.group?'?v=2.2.0':'');
  notify('よみこみ中…',true);
  document.querySelector('main').replaceChildren(frame);
 }
@@ -78,6 +78,9 @@ el('help').onclick=()=>{
   const doc=frame.contentDocument;pause();doc.getElementById('instructions').addEventListener('close',resume,{once:true});doc.getElementById('help').click();return;
  }
  el('guide').querySelector('p').textContent={
+ assemble:'みほんと おなじ かたちになる かけらを えらんで けっていしよう。むきは そのままだよ。',
+ tilecount:'ひだりの さんかくを すきまなく ならべると、みぎの かたちに なるよ。なんまい いるか えらんで けっていしよう。',
+ roadtrace:'くるまから ゆびで なぞろう。こうさてんでは、きごうを みて、くるまの むきから みぎ・ひだり・まっすぐに すすもう。ゆびを はなしたら、くるまから つづけられるよ。',
  square:'ましかくの かどになる てんを 4つ えらぼう。',extend:'せんを まっすぐ のばしたら どんな かたちになるかな？',
  overlay:'2まいを かさねた ときの もようを えらぼう。',cubes:'ちがう むきから みた おなじ つみきだよ。ぜんぶで いくつかな？',
  maze:'やじるしの さきに ある となりの マスを タップしよう。したの ボタンでも すすめるよ。とおった あおい マスを タップすると、そこまで もどれるよ。どろぼうを つかまえよう！',join:'ふたつの かたちを あわせた ものを えらぼう。',
