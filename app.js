@@ -14,7 +14,7 @@ function selectGame(id){
  document.querySelectorAll('#list button').forEach((b,i)=>b.setAttribute('aria-current',catalog[i]===active));
  history.replaceState(null,'','#'+active.id);
  frame=document.createElement('iframe');frame.title=active.title;
- frame.src='games/'+(active.group?'set'+active.group:'boards')+'.html'+(active.group?'?v=2.2.0':'');
+ frame.src='games/'+(active.group?'set'+active.group:'boards')+'.html'+(active.group?'?v=2.3.0':'');
  notify('よみこみ中…',true);
  document.querySelector('main').replaceChildren(frame);
 }
@@ -78,7 +78,7 @@ el('help').onclick=()=>{
   const doc=frame.contentDocument;pause();doc.getElementById('instructions').addEventListener('close',resume,{once:true});doc.getElementById('help').click();return;
  }
  el('guide').querySelector('p').textContent={
- assemble:'みほんと おなじ かたちになる かけらを えらんで けっていしよう。むきは そのままだよ。',
+ assemble:'みほんと おなじ かたちになる かけらを えらんで けっていしよう。やさしいは むきが そのまま。ふつうからは「まわす」で むきを かえられるよ。うらがえしは できないよ。たつじんは つかう まいすうも かんがえよう。',
  tilecount:'ひだりの さんかくを すきまなく ならべると、みぎの かたちに なるよ。なんまい いるか えらんで けっていしよう。',
  roadtrace:'くるまから ゆびで なぞろう。こうさてんでは、きごうを みて、くるまの むきから みぎ・ひだり・まっすぐに すすもう。ゆびを はなしたら、くるまから つづけられるよ。',
  square:'ましかくの かどになる てんを 4つ えらぼう。',extend:'せんを まっすぐ のばしたら どんな かたちになるかな？',
@@ -92,8 +92,8 @@ el('stats').onclick=()=>{
  el('summary').textContent=active.title+' ／ '+el('level').value+'　'+el('score').textContent;
  const total=frame.contentDocument.getElementById('score')?.textContent;
  el('legacy').textContent=active.group===1?'旧版を含む追加3ゲームの合計　'+total:active.group===2?'旧版を含むこの難易度の合計　'+total:'';
- if(active.id==='maze'){
-  const old=Object.values(progress['maze/'+difficulty]||{});
+ if(active.id==='maze'||(active.id==='assemble'&&difficulty>1)){
+  const old=Object.values(progress[active.id+'/'+difficulty]||{});
   if(old.length)el('legacy').textContent+=' ／ 旧問題の回答済み '+old.length+'問（新問題の成績とは別に保存）';
  }
  const body=document.querySelector('tbody');body.replaceChildren();

@@ -20,10 +20,10 @@ async function boot(){
  if(group){
   if(id==='maze')bank.maze=await Promise.all([1,2,3,4].map(l=>json('maze/'+l+'.json')));
   if(['assemble','tilecount','roadtrace'].includes(id)){
-   bank[id]=await Promise.all([1,2,3,4].map(level=>json(id+'/'+level+'.json')));
+   bank[id]=await Promise.all([1,2,3,4].map(level=>json(id+'/'+level+'.json'+(id==='assemble'?'?v=2.3.0':''))));
    if(id!=='roadtrace')await script('silhouettes.js');
   }
-  await script(id+'.js'+(id==='overlay'?'?v=2.2.0':''));
+  await script(id+'.js'+(id==='assemble'?'?v=2.3.0':id==='overlay'?'?v=2.2.0':''));
   window.runGame=window[({cubes:'cubesGame',join:'joinGame',pass:'passGame'})[id]||id];
   await script('set'+group+'.js?v=2.2.0');
  }else{

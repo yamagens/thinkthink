@@ -116,3 +116,7 @@ if __name__=='__main__':
                 seen.add(signature)
                 bank.append(q)
             (folder/f'{level+1}.json').write_text(json.dumps(bank,separators=(',',':'))+'\n')
+
+    # Apply the current rotation rules after rebuilding the original seed sequence.
+    from rotating_pieces import build
+    build()

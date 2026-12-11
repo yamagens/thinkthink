@@ -7,7 +7,10 @@ function saveProgress(){
  try{localStorage.setItem(progressKey,JSON.stringify(progress))}
  catch{notify('保存できません。記録を書き出してください。')}
 }
-function recordKey(){return (active.id==='maze'?'maze-v2':active.id)+'/'+difficulty}
+function recordKey(){
+ if(active.id==='assemble'&&difficulty>1)return 'assemble-v2/'+difficulty;
+ return (active.id==='maze'?'maze-v2':active.id)+'/'+difficulty;
+}
 function rows(){return progress[recordKey()]||={}}
 function migrate(){
  const old=frame.contentWindow.statuses?.(difficulty);
@@ -41,7 +44,7 @@ function valid(data){
   for(const field of ['solved','good','missed'])if(field in v&&!Array.isArray(v[field]))return false;
  }
  for(const [k,book] of Object.entries(data[progressKey])){
-  if((!/^maze-v2\/[1-4]$/.test(k)&&!catalog.some(g=>[1,2,3,4].some(l=>k===g.id+'/'+l)))||!book||typeof book!=='object'||Array.isArray(book))return false;
+  if((!/^maze-v2\/[1-4]$/.test(k)&&!/^assemble-v2\/[2-4]$/.test(k)&&!catalog.some(g=>[1,2,3,4].some(l=>k===g.id+'/'+l)))||!book||typeof book!=='object'||Array.isArray(book))return false;
   for(const [n,r] of Object.entries(book)){
    if(!/^[1-9]\d{0,2}$/.test(n)||+n>200||!Array.isArray(r)||r.length!==4||![-1,1].includes(r[0])||!r.slice(1).every(x=>Number.isSafeInteger(x)&&x>=0))return false;
   }
